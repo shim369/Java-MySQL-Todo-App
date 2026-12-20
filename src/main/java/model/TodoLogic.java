@@ -79,6 +79,17 @@ public class TodoLogic {
 	}
 
 	/** Returns false when there is no such todo. */
+	public boolean setCompleted(int id, boolean completed) throws SQLException {
+		try (Connection con = ConnectionBase.getConnection();
+				PreparedStatement pstmt = con.prepareStatement("update todo set completed=? where id=?")) {
+
+			pstmt.setBoolean(1, completed);
+			pstmt.setInt(2, id);
+			return pstmt.executeUpdate() > 0;
+		}
+	}
+
+	/** Returns false when there is no such todo. */
 	public boolean deleteTodo(int id) throws SQLException {
 		try (Connection con = ConnectionBase.getConnection();
 				PreparedStatement pstmt = con.prepareStatement("delete from todo where id=?")) {

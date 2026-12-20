@@ -56,6 +56,8 @@ $("#sDate").textContent = new Date().toLocaleDateString("en-US", {month: "short"
 /* ---------- search and filters ---------- */
 const FILTERS = {
   all: () => true,
+  active: row => !row.classList.contains("done"),
+  done: row => row.classList.contains("done"),
   url: row => row.dataset.url !== "",
   recent: () => true
 };

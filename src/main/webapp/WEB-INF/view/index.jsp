@@ -38,6 +38,8 @@
       </label>
       <div class="chips" role="group" aria-label="Filter tasks">
         <button type="button" class="chip on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="chip" data-filter="done" aria-pressed="false">Done</button>
         <button type="button" class="chip" data-filter="url" aria-pressed="false">With URL</button>
         <button type="button" class="chip" data-filter="recent" aria-pressed="false">Recent</button>
       </div>
@@ -51,7 +53,7 @@
       <c:forEach var="todo" items="${todoList}">
       <c:set var="name" value="${fn:escapeXml(todo.taskname)}"/>
       <c:set var="url" value="${fn:escapeXml(todo.taskurl)}"/>
-      <div class="row${todo.id == flashId ? ' flash' : ''}" data-id="${todo.id}" data-name="${name}" data-url="${url}" data-created="${todo.createdAtMillis}">
+      <div class="row${todo.completed ? ' done' : ''}${todo.id == flashId ? ' flash' : ''}" data-id="${todo.id}" data-name="${name}" data-url="${url}" data-created="${todo.createdAtMillis}">
         <div class="id">#${todo.id < 10 ? '0' : ''}${todo.id}</div>
         <div class="name">${name}<small><time datetime="${todo.createdAt}">Added ${fn:substringBefore(todo.createdAt, 'T')}</time></small></div>
         <c:choose>
@@ -60,6 +62,12 @@
           <c:otherwise><span class="link none">No link</span></c:otherwise>
         </c:choose>
         <div class="acts">
+          <form method="post" action="${ctx}/TodoToggle">
+            <input type="hidden" name="csrfToken" value="${csrfToken}">
+            <input type="hidden" name="id" value="${todo.id}">
+            <input type="hidden" name="completed" value="${not todo.completed}">
+            <button type="submit" class="ic check" title="${todo.completed ? 'Mark as not done' : 'Mark as done'}" aria-label="Done: ${name}" aria-pressed="${todo.completed}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+          </form>
           <a class="ic" href="${ctx}/TodoUpdate?id=${todo.id}" data-action="edit" title="Edit" aria-label="Edit ${name}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></a>
           <a class="ic del" href="${ctx}/TodoDelete?id=${todo.id}" data-action="delete" title="Delete" aria-label="Delete ${name}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></a>
         </div>
