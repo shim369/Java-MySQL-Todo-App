@@ -75,6 +75,7 @@
   <form class="dialog card form" id="todoForm" method="post" role="dialog" aria-modal="true" aria-labelledby="formTitle"
         action="${ctx}/${editing ? 'TodoUpdateComplete' : 'TodoInsertComplete'}"
         data-insert="${ctx}/TodoInsertComplete" data-update="${ctx}/TodoUpdateComplete">
+    <input type="hidden" name="csrfToken" value="${csrfToken}">
     <input type="hidden" name="id" value="${editing ? form.id : ''}">
     <h2><span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span id="formTitle">${editing ? 'Edit Todo' : 'Add Todo'}</span></h2>
     <p class="sub" id="formSub">${editing ? 'Refill this task — update the details.' : 'A fresh cup — what\'s next on your list?'}</p>
@@ -103,6 +104,7 @@
       <h3 id="delTitle">Delete this task?</h3>
       <p id="delText"><c:if test="${dialog == 'delete'}">“${fn:escapeXml(form.taskname)}” will be removed.</c:if></p>
       <form class="b2" id="delForm" method="post" action="${ctx}/TodoDeleteComplete">
+        <input type="hidden" name="csrfToken" value="${csrfToken}">
         <input type="hidden" name="id" value="${dialog == 'delete' ? form.id : ''}">
         <button type="submit" class="btn danger">Delete</button>
         <a class="btn ghost" id="delCancel" href="${ctx}/TodoIndex" data-close>Cancel</a>

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import beans.TodoBean;
+import filter.CsrfFilter;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -39,6 +40,7 @@ abstract class TodoServlet extends HttpServlet {
 		request.setAttribute("dialog", dialog);
 		request.setAttribute("form", form);
 		request.setAttribute("errors", errors);
+		request.setAttribute(CsrfFilter.TOKEN, CsrfFilter.tokenOf(request));
 		moveFlashToRequest(request);
 
 		response.setHeader("Cache-Control", "no-store");

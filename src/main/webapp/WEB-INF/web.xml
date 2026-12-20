@@ -8,6 +8,21 @@
   <request-character-encoding>UTF-8</request-character-encoding>
   <response-character-encoding>UTF-8</response-character-encoding>
 
+  <session-config>
+    <!-- Minutes. Long enough to leave the list open during a working day. -->
+    <session-timeout>480</session-timeout>
+    <cookie-config>
+      <!-- Tomcat adds Secure by itself when the request is HTTPS -->
+      <http-only>true</http-only>
+      <attribute>
+        <attribute-name>SameSite</attribute-name>
+        <attribute-value>Lax</attribute-value>
+      </attribute>
+    </cookie-config>
+    <!-- Never put the session id in the URL -->
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+
   <welcome-file-list>
     <welcome-file>TodoIndex</welcome-file>
   </welcome-file-list>
