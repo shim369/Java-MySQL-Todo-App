@@ -1,2 +1,17 @@
+# Build output
 /build/
+/target/
+
+# Local settings and secrets
 context.xml
+.env
+
+# IDE
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+*.iml
+
+.DS_Store
