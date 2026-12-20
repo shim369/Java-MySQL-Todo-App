@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Create .env
+        run: echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
+      - name: Build, run the unit tests and start the app
+        run: docker compose up --build --detach --wait
+      - name: Smoke test
+        run: scripts/smoke-test.sh
+      - name: Logs
+        if: failure()
+        run: docker compose logs
