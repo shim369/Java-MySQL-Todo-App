@@ -2,58 +2,37 @@ package controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
-
+import java.util.Map;
 
 import beans.TodoBean;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.TodoLogic;
+import model.TodoValidator;
 
-/**
- * Servlet implementation class TodoInsertComplete
- */
+/** Saves a new todo. */
 @WebServlet("/TodoInsertComplete")
-public class TodoInsertComplete extends HttpServlet {
+public class TodoInsertComplete extends TodoServlet {
 	private static final long serialVersionUID = 1L;
-       
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public TodoInsertComplete() {
-        super();
-        // TODO Auto-generated constructor stub
-    }
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-				request.setCharacterEncoding("UTF-8");
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		TodoBean form = formOf(request);
+		Map<String, String> errors = TodoValidator.validate(form);
 
-				
-				TodoLogic todoLogic = new TodoLogic();
+		if (!errors.isEmpty()) {
+			response.setStatus(HttpServletResponse.SC_UNPROCESSABLE_CONTENT);
+			showList(request, response, "add", form, errors);
+			return;
+		}
 
-				try {
-					TodoBean todoBean = new TodoBean(0, request.getParameter("taskname"), request.getParameter("taskurl"));
-					
-					todoLogic.insertTodo(todoBean);
-
-					response.sendRedirect("TodoIndex");
-				} catch (SQLException e) {
-					request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);
-				}
+		try {
+			int id = todoLogic.insertTodo(form);
+			redirectToList(request, response, "Task added", id);
+		} catch (SQLException e) {
+			throw new ServletException(e);
+		}
 	}
-
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
-
 }

@@ -3,7 +3,7 @@ package beans;
 import java.time.Instant;
 import java.util.regex.Pattern;
 
-public class TodoBean {
+public final class TodoBean {
 
 	private static final Pattern WEB_URL = Pattern.compile("^https?://[^\\s/?#]+\\S*$", Pattern.CASE_INSENSITIVE);
 

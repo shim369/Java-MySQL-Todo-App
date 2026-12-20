@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8"%>
+<header>
+  <nav class="nav">
+    <a class="brand" href="${ctx}/TodoIndex">
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6F0E7" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" stroke="#D9772F"/></svg></span>
+      <span>Brew<em>Todo</em></span><small>Java × MySQL</small>
+    </a>
+    <div class="navlinks">
+      <a class="pill on" href="${ctx}/TodoIndex">Home</a>
+      <a class="pill about" href="https://github.com/shim369/Java-MySQL-Todo-App" target="_blank" rel="noopener noreferrer">About</a>
+      <a class="btn" href="${ctx}/TodoInsert" data-action="add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Todo</a>
+    </div>
+  </nav>
+</header>

@@ -1,59 +1,20 @@
 package controller;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
-
-import beans.TodoBean;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.TodoLogic;
 
-/**
- * Servlet implementation class ShainUpdate
- */
+/** The list with the edit dialog open. */
 @WebServlet("/TodoUpdate")
-public class TodoUpdate extends HttpServlet {
+public class TodoUpdate extends TodoServlet {
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#HttpServlet()
-	 */
-	public TodoUpdate() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
+	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
-		TodoLogic todoLogic = new TodoLogic();
-
-		try {
-			TodoBean todoBean = todoLogic.getTodoBean(Integer.parseInt(request.getParameter("id")));
-
-			request.setAttribute("todoBean", todoBean);
-
-			request.getRequestDispatcher("/WEB-INF/view/update.jsp").forward(request, response);
-		} catch (SQLException e) {
-			e.printStackTrace();
-			request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);
-		}
+		showDialogForId(request, response, "edit");
 	}
-
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
-
 }

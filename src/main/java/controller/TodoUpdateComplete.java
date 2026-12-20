@@ -2,62 +2,40 @@ package controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
-
+import java.util.Map;
 
 import beans.TodoBean;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.TodoLogic;
+import model.TodoValidator;
 
-/**
- * Servlet implementation class ShainUpdateComplete
- */
+/** Saves the changes to a todo. */
 @WebServlet("/TodoUpdateComplete")
-public class TodoUpdateComplete extends HttpServlet {
+public class TodoUpdateComplete extends TodoServlet {
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#HttpServlet()
-	 */
-	public TodoUpdateComplete() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		TodoLogic todoLogic = new TodoLogic();
-
-		try {
-			int id = Integer.parseInt(request.getParameter("id"));
-			String taskname = request.getParameter("taskname");
-			String taskurl = request.getParameter("taskurl");
-
-			TodoBean todoBean = new TodoBean(id, taskname, taskurl);
-
-			todoLogic.updateTodo(todoBean);
-
-			response.sendRedirect("TodoIndex");
-		} catch (SQLException e) {
-			e.printStackTrace();
-			request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);
-		}
-	}
-
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
+	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
+		TodoBean form = formOf(request);
+		Map<String, String> errors = TodoValidator.validate(form);
 
+		if (!errors.isEmpty()) {
+			response.setStatus(HttpServletResponse.SC_UNPROCESSABLE_CONTENT);
+			showList(request, response, "edit", form, errors);
+			return;
+		}
+
+		try {
+			if (todoLogic.updateTodo(form)) {
+				redirectToList(request, response, "Task updated", form.getId());
+			} else {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			}
+		} catch (SQLException e) {
+			throw new ServletException(e);
+		}
+	}
 }
