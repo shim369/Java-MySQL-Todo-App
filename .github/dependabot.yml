@@ -8,9 +8,17 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # The JDK version is only a suffix of this tag, so "major" cannot filter it.
+      # Update the image by hand, and stay on the Java LTS release.
+      - dependency-name: maven
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # Stay on the LTS series: patch releases only
+      - dependency-name: mysql
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
