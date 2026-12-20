@@ -3,7 +3,6 @@ package controller;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import javax.naming.NamingException;
 
 import beans.TodoBean;
 import jakarta.servlet.ServletException;
@@ -39,12 +38,12 @@ public class TodoInsertComplete extends HttpServlet {
 				TodoLogic todoLogic = new TodoLogic();
 
 				try {
-					TodoBean todoBean = todoLogic.getTodoBean(request);
+					TodoBean todoBean = new TodoBean(0, request.getParameter("taskname"), request.getParameter("taskurl"));
 					
 					todoLogic.insertTodo(todoBean);
 
 					response.sendRedirect("TodoIndex");
-				} catch (SQLException | NamingException e) {
+				} catch (SQLException e) {
 					request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);
 				}
 	}

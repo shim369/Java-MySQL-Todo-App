@@ -2,9 +2,8 @@ package controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.util.List;
 
-import javax.naming.NamingException;
 
 import beans.TodoBean;
 import jakarta.servlet.ServletException;
@@ -37,12 +36,12 @@ public class TodoIndex extends HttpServlet {
 		TodoLogic todoLogic = new TodoLogic();
 		
 		try {
-			ArrayList<TodoBean> todoList = todoLogic.getAllTodo();
+			List<TodoBean> todoList = todoLogic.getAllTodo();
 			
 			request.setAttribute("todoList", todoList);
 			
 			request.getRequestDispatcher("/WEB-INF/view/index.jsp").forward(request, response);	
-		} catch (SQLException | NamingException e) {
+		} catch (SQLException e) {
 			request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);	
 		}
 	}

@@ -3,7 +3,6 @@ package controller;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import javax.naming.NamingException;
 
 import beans.TodoBean;
 import jakarta.servlet.ServletException;
@@ -42,7 +41,7 @@ public class TodoUpdate extends HttpServlet {
 			request.setAttribute("todoBean", todoBean);
 
 			request.getRequestDispatcher("/WEB-INF/view/update.jsp").forward(request, response);
-		} catch (SQLException | NamingException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 			request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);
 		}

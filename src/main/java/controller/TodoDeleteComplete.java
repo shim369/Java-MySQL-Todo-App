@@ -3,7 +3,6 @@ package controller;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import javax.naming.NamingException;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -39,7 +38,7 @@ public class TodoDeleteComplete extends HttpServlet {
 			todoLogic.deleteTodo(Integer.parseInt(request.getParameter("id")));
 
 			response.sendRedirect("TodoIndex");
-		} catch (SQLException | NamingException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 
 			request.getRequestDispatcher("/WEB-INF/view/error.jsp").forward(request, response);
